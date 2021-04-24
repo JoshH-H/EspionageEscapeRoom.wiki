@@ -1,10 +1,11 @@
-![Screenshot_305](https://user-images.githubusercontent.com/43742155/115730487-4001d200-a37e-11eb-8c60-a0ce8f3e22e6.png)
+![Glorious Elzing-Fyyran](https://user-images.githubusercontent.com/43742155/115955825-fd143b80-a4f0-11eb-9e16-d76600a9e2e8.png)
 
 [Link to the TinkerCad project](https://www.tinkercad.com/things/3oPecVl5OpE-glorious-elzing-fyyran/editel?sharecode=KnpZdnaQfkO4tfM_RV7pixsjaDWrLp7jPHdmUgTHA0o)
 
 ## Component List ##
 
-![Screenshot_306](https://user-images.githubusercontent.com/43742155/115731441-0ed5d180-a37f-11eb-89e6-a35ca85826ee.png)
+![Screenshot_307](https://user-images.githubusercontent.com/43742155/115955834-0a312a80-a4f1-11eb-9cbb-0926cfb1671d.png)
+
 
 ## Code ## 
 
@@ -13,11 +14,13 @@ int in2pin = 7; // h bridge pins
 
 int leftButton = 8; // buttons
 
-int LED = 13; // led
+int LED = 13;
+int LED2 = 12; // led
 
 void setup() {
 
   pinMode(LED,OUTPUT);
+  pinMode (LED2, OUTPUT);
   
   pinMode(in1pin, OUTPUT);
   pinMode(in2pin, OUTPUT); // outputs
@@ -36,7 +39,8 @@ void loop() {
     digitalWrite(in1pin, HIGH); // make motor go one way
     digitalWrite(in2pin, LOW);
     
-    digitalWrite(LED,1); //led lights up
+    digitalWrite(LED,1);
+    digitalWrite(LED2,0); //led lights up
     
   }
 
@@ -47,9 +51,7 @@ void loop() {
     digitalWrite(in2pin, LOW); 
     
     digitalWrite(LED,0);//mothing happens here either
-    
+    digitalWrite(LED2,1);
     
   }
- 
-  
 }
