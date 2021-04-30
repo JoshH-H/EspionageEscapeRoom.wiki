@@ -1,57 +1,53 @@
-![Glorious Elzing-Fyyran](https://user-images.githubusercontent.com/43742155/115955825-fd143b80-a4f0-11eb-9e16-d76600a9e2e8.png)
+![Bodacious Stantia (1)](https://user-images.githubusercontent.com/43742155/116752307-4edf2900-a9fd-11eb-9742-99cfd74ec27a.png)
 
-[Link to the TinkerCad project](https://www.tinkercad.com/things/3oPecVl5OpE-glorious-elzing-fyyran/editel?sharecode=KnpZdnaQfkO4tfM_RV7pixsjaDWrLp7jPHdmUgTHA0o)
+[Link to the TinkerCad project](https://www.tinkercad.com/things/fLWZYjEO20Z-bodacious-stantia/editel)
 
 ## Component List ##
 
-![Screenshot_307](https://user-images.githubusercontent.com/43742155/115955834-0a312a80-a4f1-11eb-9cbb-0926cfb1671d.png)
+![Screenshot_310](https://user-images.githubusercontent.com/43742155/116752687-d9c02380-a9fd-11eb-84b9-c1c0f7191967.png)
 
 
 ## Code ## 
 
-int in1pin = 6;
-int in2pin = 7; // h bridge pins
+int motorPin = 3;
 
-int leftButton = 8; // buttons
+int ledG = 11;
+int ledR = 10;
 
-int LED = 13;
-int LED2 = 12; // led
+int motorSpeed = 150; //Recommend min speed 50
+
+int buttonP = 8;
+
+int buttonState = 0;
+
+
 
 void setup() {
 
-  pinMode(LED,OUTPUT);
-  pinMode (LED2, OUTPUT);
-  
-  pinMode(in1pin, OUTPUT);
-  pinMode(in2pin, OUTPUT); // outputs
-
-  pinMode(leftButton, INPUT_PULLUP); // inputs w internal pullup resistors
-  
+  Serial.begin(9600);
+  pinMode(buttonP, INPUT_PULLUP);
+  pinMode(ledG,OUTPUT);
+  pinMode (ledR, OUTPUT);
   
 }
 
 void loop() {
 
-  int leftPinState = digitalRead(leftButton);// set value names for read data
-
-  if (leftPinState == LOW) { // if left button is pressed ... 
-
-    digitalWrite(in1pin, HIGH); // make motor go one way
-    digitalWrite(in2pin, LOW);
+  
+  buttonState = digitalRead(buttonP);
+  
+  if(buttonState == LOW) {
     
-    digitalWrite(LED,1);
-    digitalWrite(LED2,0); //led lights up
-    
+    analogWrite(motorPin, motorSpeed);
+    digitalWrite(ledR,0);
+    digitalWrite(ledG,1);
+  }
+  
+  else{
+    analogWrite(motorPin, motorSpeed == 0);
+    digitalWrite(ledR,1);
+    digitalWrite(ledG,0);
   }
 
-
-  else { // if neither button is pressed ...
-
-    digitalWrite(in1pin, LOW); // nothing happens
-    digitalWrite(in2pin, LOW); 
-    
-    digitalWrite(LED,0);//mothing happens here either
-    digitalWrite(LED2,1);
-    
-  }
+   Serial.println(buttonState);
 }
